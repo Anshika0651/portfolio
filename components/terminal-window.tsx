@@ -9,49 +9,27 @@ interface TerminalWindowProps {
   delay: number
 }
 
-const terminalLines = [
-  "> open to internships & full time roles",
-  "> actively looking 👀",
-  "> remote / hybrid / anywhere interesting"
-]
+const terminalText = "> open to internships and full time roles in product and tech"
 
 export function TerminalWindow({ position, rotation, delay }: TerminalWindowProps) {
   const [isHovered, setIsHovered] = useState(false)
   const [isDragging, setIsDragging] = useState(false)
-  const [displayLines, setDisplayLines] = useState<string[]>(["", "", ""])
+  const [displayText, setDisplayText] = useState("")
   const [showCursor, setShowCursor] = useState(false)
-  const [currentLine, setCurrentLine] = useState(0)
   const typingRef = useRef<NodeJS.Timeout | null>(null)
   const cursorRef = useRef<NodeJS.Timeout | null>(null)
 
   useEffect(() => {
     if (isHovered) {
-      setDisplayLines(["", "", ""])
-      setCurrentLine(0)
+      setDisplayText("")
       setShowCursor(true)
       let charIndex = 0
 
       const typeCharacter = () => {
-        if (currentLine < terminalLines.length) {
-          const currentText = terminalLines[currentLine]
-
-          if (charIndex < currentText.length) {
-            setDisplayLines((prev) => {
-              const updated = [...prev]
-              updated[currentLine] = currentText.slice(0, charIndex + 1)
-              return updated
-            })
-            charIndex++
-            typingRef.current = setTimeout(typeCharacter, 40)
-          } else {
-            // Move to next line after line completes
-            charIndex = 0
-            setCurrentLine((prev) => prev + 1)
-            typingRef.current = setTimeout(typeCharacter, 200)
-          }
-        } else {
-          // All lines typed, show cursor on last line
-          setShowCursor(true)
+        if (charIndex < terminalText.length) {
+          setDisplayText(terminalText.slice(0, charIndex + 1))
+          charIndex++
+          typingRef.current = setTimeout(typeCharacter, 40)
         }
       }
 
@@ -61,8 +39,7 @@ export function TerminalWindow({ position, rotation, delay }: TerminalWindowProp
         setShowCursor((prev) => !prev)
       }, 530)
     } else {
-      setDisplayLines(["", "", ""])
-      setCurrentLine(0)
+      setDisplayText("")
       setShowCursor(false)
       if (typingRef.current) clearTimeout(typingRef.current)
       if (cursorRef.current) clearInterval(cursorRef.current)
@@ -72,7 +49,7 @@ export function TerminalWindow({ position, rotation, delay }: TerminalWindowProp
       if (typingRef.current) clearTimeout(typingRef.current)
       if (cursorRef.current) clearInterval(cursorRef.current)
     }
-  }, [isHovered, currentLine])
+  }, [isHovered])
 
   return (
     <motion.div
@@ -102,7 +79,7 @@ export function TerminalWindow({ position, rotation, delay }: TerminalWindowProp
           animate={{ scale: isHovered ? 1.05 : 1 }}
           transition={{ duration: 0.2 }}
         >
-          <div className="w-[180px] h-[100px] bg-[#1E1E1E] rounded-lg overflow-hidden border border-black/30 flex flex-col">
+          <div className="w-[280px] h-[100px] bg-[#1E1E1E] rounded-lg overflow-hidden border border-black/30 flex flex-col">
             {/* Top bar with traffic lights */}
             <div className="h-7 bg-[#323232] border-b border-black/40 flex items-center px-3 gap-2">
               {/* Red light */}
@@ -115,14 +92,12 @@ export function TerminalWindow({ position, rotation, delay }: TerminalWindowProp
 
             {/* Terminal content area */}
             <div className="flex-1 overflow-hidden p-2.5 font-mono text-[9px] text-[#00FF41] leading-tight flex flex-col justify-start">
-              {displayLines.map((line, idx) => (
-                <div key={idx} className="whitespace-pre-wrap break-words">
-                  {line}
-                  {idx === currentLine && showCursor && (
-                    <span className="inline-block w-[1.5px] h-3.5 bg-[#00FF41] ml-0.5 align-text-top animate-pulse" />
-                  )}
-                </div>
-              ))}
+              <div className="whitespace-pre-wrap break-words">
+                {displayText}
+                {showCursor && (
+                  <span className="inline-block w-[1.5px] h-3.5 bg-[#00FF41] ml-0.5 align-text-top animate-pulse" />
+                )}
+              </div>
             </div>
           </div>
         </motion.div>
