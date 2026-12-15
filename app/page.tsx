@@ -12,9 +12,9 @@ import { TerminalWindow } from "@/components/terminal-window"
 const desktopIcons = [
   { icon: "folder" as const, label: "about.exe", href: "/about", position: { x: 8, y: 8 }, rotation: -2 },
   { icon: "image" as const, label: "contact.jpeg", href: "/contact", position: { x: 48, y: 12 }, rotation: 4 },
-  { icon: "document" as const, label: "stack.txt", href: "/stack", position: { x: 18, y: 40 }, rotation: 2 },
-  { icon: "folder" as const, label: "projects/", href: "/projects", position: { x: 82, y: 68 }, rotation: -1 },
-  { icon: "pdf" as const, label: "experience.pdf", href: "/experience", position: { x: 88, y: 78 }, rotation: -3 },
+  { icon: "document" as const, label: "stack.txt", href: "/stack", position: { x: 24, y: 30 }, rotation: 2 },
+  { icon: "folder" as const, label: "projects/", href: "/projects", position: { x: 75, y: 84 }, rotation: -1 },
+  { icon: "pdf" as const, label: "experience.pdf", href: "/experience", position: { x: 92, y: 63 }, rotation: -3 },
 ]
 
 export default function DesktopPage() {
@@ -122,7 +122,7 @@ export default function DesktopPage() {
             exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.3 } }}
           >
             <StackBasket
-              position={{ x: 6, y: 38 }}
+              position={{ x: 5, y: 51 }}
               rotation={-3}
               delay={7}
             />
@@ -137,7 +137,7 @@ export default function DesktopPage() {
             exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.3 } }}
           >
             <SocialsBag
-              position={{ x: 48, y: 45 }}
+              position={{ x: 42, y: 48 }}
               rotation={-2}
               delay={8}
             />
@@ -152,7 +152,7 @@ export default function DesktopPage() {
             exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.3 } }}
           >
             <KeyboardIcon
-              position={{ x: 65, y: 45 }}
+              position={{ x: 61, y: 42 }}
               rotation={2}
               delay={9}
             />
@@ -167,7 +167,7 @@ export default function DesktopPage() {
             exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.3 } }}
           >
             <TerminalWindow
-              position={{ x: 82, y: 45 }}
+              position={{ x: 83, y: 30 }}
               rotation={0}
               delay={10}
             />

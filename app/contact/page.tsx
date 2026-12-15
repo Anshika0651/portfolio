@@ -13,23 +13,15 @@ export default function ContactPage() {
 
           <div className="space-y-6">
             <a 
-              href="mailto:hello@yourname.com"
+              href="mailto:anshikasinghb48@gmail.com"
               className="block font-sans text-2xl md:text-4xl text-espresso hover:text-[#6FA3C4] transition-colors"
             >
-              hello@yourname.com
+              anshikasinghb48@gmail.com
             </a>
 
             <div className="flex gap-6">
               <a 
-                href="https://twitter.com/yourname"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-sm text-espresso/60 hover:text-espresso transition-colors underline underline-offset-4"
-              >
-                Twitter
-              </a>
-              <a 
-                href="https://linkedin.com/in/yourname"
+                href="https://www.linkedin.com/in/anshika-singh-bb9572203/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-mono text-sm text-espresso/60 hover:text-espresso transition-colors underline underline-offset-4"
@@ -37,7 +29,7 @@ export default function ContactPage() {
                 LinkedIn
               </a>
               <a 
-                href="https://github.com/yourname"
+                href="https://github.com/Anshika0651"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-mono text-sm text-espresso/60 hover:text-espresso transition-colors underline underline-offset-4"
@@ -53,12 +45,6 @@ export default function ContactPage() {
             </p>
           </div>
 
-          {/* Decorative image preview block */}
-          <div className="mt-8 p-4 bg-[#6FA3C4]/10 border border-[#6FA3C4]/20 inline-block">
-            <div className="w-48 h-32 bg-gradient-to-br from-[#6FA3C4]/30 to-[#6FA3C4]/10 flex items-center justify-center">
-              <span className="font-mono text-xs text-espresso/40">preview.jpg</span>
-            </div>
-          </div>
         </div>
       </div>
     </FinderLayout>
